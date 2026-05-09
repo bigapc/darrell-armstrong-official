@@ -15,13 +15,14 @@ export default function ComingSoonPage() {
           Upcoming books, early previews, cover reveals, and new releases from
           Darrell Armstrong Official.
         </p>
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {comingSoon.map((book) => (
             <ComingSoonCard
               key={book.title}
               title={book.title}
               category={book.category}
               description={book.description}
+              coverImage={book.coverImage}
             />
           ))}
         </div>

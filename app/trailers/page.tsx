@@ -1,11 +1,8 @@
-export default function TrailersPage() {
-  const trailers = [
-    "Changing Perception Official Trailer",
-    "Running Water Torture Series Preview",
-    "Go Car Go Coming Soon Preview",
-    "Darrell Armstrong Official Brand Trailer",
-  ];
+import Image from "next/image";
+import TrackedLink from "@/components/TrackedLink";
+import { trailers } from "@/lib/trailers";
 
+export default function TrailersPage() {
   return (
     <div className="bg-black">
       <section className="mx-auto max-w-7xl px-5 py-20">
@@ -19,26 +16,75 @@ export default function TrailersPage() {
         </p>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {trailers.map((trailer) => (
-            <div key={trailer} className="apc-card rounded-3xl p-6">
-              <div className="flex h-80 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-950">
-                <div className="text-center">
-                  <p className="text-6xl">▶</p>
-                  <h3 className="mt-5 text-2xl font-black">{trailer}</h3>
-                  <p className="mt-3 text-sm text-zinc-500">
-                    Add YouTube, Vimeo, or uploaded video link here.
-                  </p>
-                </div>
+            <div key={trailer.title} className="apc-card overflow-hidden rounded-3xl">
+              <div className="relative h-80 w-full bg-zinc-950">
+                {trailer.videoUrl ? (
+                  <iframe
+                    src={trailer.videoUrl}
+                    title={trailer.title}
+                    className="h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : trailer.thumbnail ? (
+                  <Image
+                    src={trailer.thumbnail}
+                    alt={trailer.title}
+                    fill
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center text-center">
+                    <div>
+                      <p className="text-6xl">▶</p>
+                      <h3 className="mt-5 text-2xl font-black">{trailer.title}</h3>
+                    </div>
+                  </div>
+                )}
+                {!trailer.videoUrl && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                    <div className="rounded-full bg-red-700 px-6 py-4 text-xl font-black">
+                      ▶ Preview
+                    </div>
+                  </div>
+                )}
               </div>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <button className="rounded-full bg-red-700 px-5 py-3 text-sm font-black">
-                  Watch Trailer
-                </button>
-                <button className="rounded-full border border-white/20 px-5 py-3 text-sm font-black">
-                  Buy Book
-                </button>
-                <button className="rounded-full border border-yellow-400 px-5 py-3 text-sm font-black text-yellow-400">
-                  Share
-                </button>
+              <div className="p-6">
+                <p className="text-xs font-black uppercase tracking-[0.3em] text-yellow-400">
+                  {trailer.book}
+                </p>
+                <h3 className="mt-3 text-2xl font-black">{trailer.title}</h3>
+                <p className="mt-3 text-zinc-400">{trailer.description}</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <TrackedLink
+                    href={trailer.videoUrl || "#"}
+                    external={Boolean(trailer.videoUrl)}
+                    eventType="trailer_watch_click"
+                    itemName={trailer.title}
+                    metadata={{ book: trailer.book }}
+                    className="rounded-full bg-red-700 px-5 py-3 text-sm font-black"
+                  >
+                    Watch Trailer
+                  </TrackedLink>
+                  <TrackedLink
+                    href="/books"
+                    eventType="trailer_buy_book_click"
+                    itemName={trailer.title}
+                    metadata={{ book: trailer.book }}
+                    className="rounded-full border border-white/20 px-5 py-3 text-sm font-black"
+                  >
+                    View Book
+                  </TrackedLink>
+                  <TrackedLink
+                    href="#"
+                    eventType="trailer_share_click"
+                    itemName={trailer.title}
+                    metadata={{ book: trailer.book }}
+                    className="rounded-full border border-yellow-400 px-5 py-3 text-sm font-black text-yellow-400"
+                  >
+                    Share
+                  </TrackedLink>
+                </div>
               </div>
             </div>
           ))}

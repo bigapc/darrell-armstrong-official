@@ -3,6 +3,7 @@ import { books } from "@/lib/books";
 import { products } from "@/lib/products";
 import BookCard from "@/components/BookCard";
 import ProductCard from "@/components/ProductCard";
+import ReaderClubForm from "@/components/ReaderClubForm";
 
 export default function HomePage() {
   const featuredBooks = books.slice(0, 3);
@@ -164,19 +165,9 @@ export default function HomePage() {
             Get book updates, new product drops, trailer releases, coming-soon
             previews, school resources, and exclusive APC offers.
           </p>
-          <form className="mx-auto mt-8 grid max-w-3xl gap-4 md:grid-cols-3">
-            <input
-              className="rounded-full border border-white/20 bg-black px-5 py-4 text-white outline-none"
-              placeholder="Name"
-            />
-            <input
-              className="rounded-full border border-white/20 bg-black px-5 py-4 text-white outline-none"
-              placeholder="Email"
-            />
-            <button className="rounded-full bg-yellow-400 px-5 py-4 font-black text-black">
-              Join Now
-            </button>
-          </form>
+          <div className="mx-auto mt-8 max-w-5xl">
+            <ReaderClubForm />
+          </div>
         </div>
       </section>
     </div>
