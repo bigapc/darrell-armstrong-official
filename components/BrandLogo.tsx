@@ -24,11 +24,7 @@ export default function BrandLogo({ variant = "mark", className = "" }: BrandLog
           onError={() => setFailed(true)}
           unoptimized
         />
-      ) : (
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#B82032] text-lg font-black text-[#182044]">
-          AP
-        </div>
-      )}
+      ) : null}
       <div className="leading-tight">
         <div className="font-serif text-sm font-bold uppercase tracking-[0.08em] text-white">
           Armstrong Pack
