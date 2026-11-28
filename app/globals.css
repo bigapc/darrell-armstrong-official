@@ -3,38 +3,52 @@
 @tailwind utilities;
 
 :root {
-  --apc-red: #dc2626;
-  --apc-gold: #facc15;
-  --apc-black: #050505;
-  --apc-card: #111111;
+  --apc-red: #B82032;
+  --apc-navy: #182044;
+  --apc-white: #FFFFFF;
+  --apc-black: #08090E;
+  --apc-card: #151927;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: #050505;
-  color: white;
+  background: var(--apc-black);
+  color: var(--apc-white);
+}
+
+a {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
 .apc-gradient {
   background:
-    radial-gradient(circle at top left, rgba(220, 38, 38, 0.28), transparent 32%),
-    radial-gradient(circle at top right, rgba(250, 204, 21, 0.13), transparent 28%),
-    linear-gradient(180deg, #050505 0%, #111111 45%, #050505 100%);
+    radial-gradient(circle at top left, rgba(184, 32, 50, 0.30), transparent 34%),
+    radial-gradient(circle at top right, rgba(24, 32, 68, 0.45), transparent 32%),
+    linear-gradient(180deg, #08090e 0%, #151927 48%, #08090e 100%);
 }
 
 .apc-card {
-  background: rgba(24, 24, 27, 0.82);
-  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: rgba(21, 25, 39, 0.88);
+  border: 1px solid rgba(184, 32, 50, 0.34);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
-.apc-gold-text {
-  color: #facc15;
+.apc-red-text {
+  color: var(--apc-red);
 }
 
-.apc-red-text {
-  color: #ef4444;
+.apc-navy-text {
+  color: #aeb8e4;
+}
+
+::selection {
+  background: var(--apc-red);
+  color: white;
 }
