@@ -72,15 +72,16 @@ export default function ReaderClubForm() {
         <option>Book Trailers</option>
         <option>School Orders</option>
         <option>Speaking</option>
+        <option>APCDaily Pay Card</option>
       </select>
       <button
         disabled={loading}
-        className="rounded-full bg-yellow-400 px-5 py-4 font-black text-black disabled:opacity-60"
+        className="rounded-full bg-[#B82032] px-5 py-4 font-black text-white disabled:opacity-60"
       >
         {loading ? "Joining..." : "Join Now"}
       </button>
       {message && (
-        <p className="text-sm font-bold text-yellow-300 md:col-span-4">
+        <p className="text-sm font-bold text-white md:col-span-4">
           {message}
         </p>
       )}
