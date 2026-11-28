@@ -170,9 +170,12 @@ export default function APCAssistant() {
         >
           <header className="flex items-center justify-between border-b border-white/10 bg-[#B82032] px-4 py-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white text-sm font-black text-[#182044]">
-                APC
-              </div>
+              <img
+                src="/images/apc-logo.png"
+                alt="Official Armstrong Pack Company logo"
+                className="h-10 w-10 rounded-full object-contain"
+                onError={(event) => { event.currentTarget.style.display = "none"; }}
+              />
               <div>
                 <p className="font-black text-white">APC-AI Assistant</p>
                 <p className="text-[11px] text-white/80">Powered by APC</p>
@@ -333,9 +336,13 @@ export default function APCAssistant() {
         aria-label={isOpen ? "Close APC-AI Assistant" : "Open APC-AI Assistant"}
         className="flex items-center gap-3 rounded-full border-2 border-white/80 bg-[#B82032] px-5 py-3 text-sm font-black text-white shadow-[0_10px_35px_rgba(184,32,50,0.4)] transition hover:-translate-y-0.5 hover:bg-[#991b2b]"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[10px] font-black text-[#182044]">
-          APC
-        </span>
+        <img
+          src="/images/apc-logo.png"
+          alt=""
+          aria-hidden="true"
+          className="h-8 w-8 rounded-full bg-white object-contain"
+          onError={(event) => { event.currentTarget.style.display = "none"; }}
+        />
         {isOpen ? "Close Assistant" : "APC-AI Assistant"}
       </button>
     </div>
