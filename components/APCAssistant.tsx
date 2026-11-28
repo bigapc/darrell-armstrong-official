@@ -35,6 +35,7 @@ export default function APCAssistant() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [mode, setMode] = useState<"live" | "preview">("preview");
+  const [leadName, setLeadName] = useState("");
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [leadStatus, setLeadStatus] = useState("");
@@ -126,7 +127,7 @@ export default function APCAssistant() {
 
     setSavingLead(true);
     const { error } = await supabase.from("newsletter_signups").insert({
-      name: "APCDaily Pay Card Interest",
+      name: leadName.trim(),
       email,
       interest: "APCDaily Pay Card",
     });
@@ -145,6 +146,7 @@ export default function APCAssistant() {
         metadata: { campaign_id: activeAssistantCampaign?.id || "unknown" },
       });
       setLeadStatus("You're on the APCDaily Pay Card interest list. Watch for official updates.");
+      setLeadName("");
       setEmail("");
       setConsent(false);
     }
@@ -224,23 +226,35 @@ export default function APCAssistant() {
               <label htmlFor="apc-paycard-email" className="block text-xs font-bold text-white">
                 Get APCDaily Pay Card announcements
               </label>
-              <div className="mt-2 flex gap-2">
+              <div className="mt-2 grid gap-2">
                 <input
-                  id="apc-paycard-email"
-                  type="email"
+                  id="apc-paycard-name"
+                  type="text"
                   required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="Your email address"
-                  className="min-w-0 flex-1 rounded-full border border-white/15 bg-black px-3 py-2 text-xs text-white outline-none focus:border-white"
+                  maxLength={100}
+                  value={leadName}
+                  onChange={(event) => setLeadName(event.target.value)}
+                  placeholder="Your name"
+                  className="w-full rounded-xl border border-white/15 bg-black px-3 py-2 text-xs text-white outline-none focus:border-white"
                 />
-                <button
-                  type="submit"
-                  disabled={savingLead}
-                  className="rounded-full bg-white px-3 py-2 text-xs font-black text-[#182044] disabled:opacity-60"
-                >
-                  {savingLead ? "Saving..." : "Notify me"}
-                </button>
+                <div className="flex gap-2">
+                  <input
+                    id="apc-paycard-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="Your email address"
+                    className="min-w-0 flex-1 rounded-xl border border-white/15 bg-black px-3 py-2 text-xs text-white outline-none focus:border-white"
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingLead}
+                    className="rounded-xl bg-white px-3 py-2 text-xs font-black text-[#182044] disabled:opacity-60"
+                  >
+                    {savingLead ? "Saving..." : "Notify me"}
+                  </button>
+                </div>
               </div>
               <label className="mt-2 flex items-start gap-2 text-[10px] leading-4 text-white/75">
                 <input
