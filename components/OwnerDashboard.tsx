@@ -52,6 +52,10 @@ export default function OwnerDashboard() {
   const [trailerClicks, setTrailerClicks] = useState(0);
   const [productClicks, setProductClicks] = useState(0);
   const [comingSoonClicks, setComingSoonClicks] = useState(0);
+  const [apcAiOpens, setApcAiOpens] = useState(0);
+  const [apcAdImpressions, setApcAdImpressions] = useState(0);
+  const [apcAdClicks, setApcAdClicks] = useState(0);
+  const [apcAdLeads, setApcAdLeads] = useState(0);
   const [schoolConversions, setSchoolConversions] = useState(0);
   const [speakingConversions, setSpeakingConversions] = useState(0);
   const [topPages, setTopPages] = useState<{ page_path: string; count: number }[]>([]);
@@ -96,6 +100,10 @@ export default function OwnerDashboard() {
         trailerResult,
         productResult,
         comingSoonResult,
+        apcAiOpenResult,
+        apcAdImpressionResult,
+        apcAdClickResult,
+        apcAdLeadResult,
         clickItemsResult,
         schoolConversionResult,
         speakingConversionResult,
@@ -138,6 +146,22 @@ export default function OwnerDashboard() {
           .eq("event_type", "coming_soon_preview_click"),
         supabase
           .from("visitor_events")
+          .select("*", { count: "exact", head: true })
+          .eq("event_type", "apc_ai_open"),
+        supabase
+          .from("visitor_events")
+          .select("*", { count: "exact", head: true })
+          .eq("event_type", "apc_ad_impression"),
+        supabase
+          .from("visitor_events")
+          .select("*", { count: "exact", head: true })
+          .eq("event_type", "apc_ad_click"),
+        supabase
+          .from("newsletter_signups")
+          .select("*", { count: "exact", head: true })
+          .eq("interest", "APCDaily Pay Card"),
+        supabase
+          .from("visitor_events")
           .select("item_name, event_type")
           .neq("event_type", "page_view")
           .limit(500),
@@ -171,6 +195,10 @@ export default function OwnerDashboard() {
       setTrailerClicks(trailerResult.count || 0);
       setProductClicks(productResult.count || 0);
       setComingSoonClicks(comingSoonResult.count || 0);
+      setApcAiOpens(apcAiOpenResult.count || 0);
+      setApcAdImpressions(apcAdImpressionResult.count || 0);
+      setApcAdClicks(apcAdClickResult.count || 0);
+      setApcAdLeads(apcAdLeadResult.count || 0);
       setSchoolConversions(schoolConversionResult.count || 0);
       setSpeakingConversions(speakingConversionResult.count || 0);
       setLatestSchoolRequests((latestSchoolResult.data as SchoolRequestLead[]) || []);
@@ -254,6 +282,21 @@ export default function OwnerDashboard() {
         note: "Future book interest",
       },
       {
+        label: "APC-AI Opens",
+        value: apcAiOpens,
+        note: "Visitors opening the website assistant",
+      },
+      {
+        label: "APCDaily Pay Card Ad Clicks",
+        value: apcAdClicks,
+        note: `${apcAdImpressions} campaign impressions tracked`,
+      },
+      {
+        label: "APCDaily Pay Card Leads",
+        value: apcAdLeads,
+        note: "Visitors requesting launch announcements",
+      },
+      {
         label: "Contact Messages",
         value: contactCount,
         note: "General inquiries",
@@ -292,6 +335,10 @@ export default function OwnerDashboard() {
       trailerClicks,
       productClicks,
       comingSoonClicks,
+      apcAiOpens,
+      apcAdImpressions,
+      apcAdClicks,
+      apcAdLeads,
       contactCount,
       speakingCount,
       schoolCount,
