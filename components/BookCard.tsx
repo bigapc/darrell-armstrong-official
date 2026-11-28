@@ -25,6 +25,8 @@ export default function BookCard({
   const isExplicit = category.toLowerCase().includes("explicit");
   const isComingSoon = status.toLowerCase().includes("coming");
   const bookHref = slug ? `/books/${slug}` : "/books";
+  const hasAmazonLink = Boolean(amazonUrl && amazonUrl !== "#");
+  const hasBarnesLink = Boolean(barnesUrl && barnesUrl !== "#");
 
   return (
     <div className="apc-card overflow-hidden rounded-3xl">
@@ -36,7 +38,7 @@ export default function BookCard({
         className="block"
       >
         <div className="relative h-[430px] w-full bg-zinc-950">
-          <BookCover title={title} coverImage={coverImage} />
+          <BookCover title={title} coverImage={coverImage} label={isComingSoon ? "Official Cover Coming Soon" : "Official Cover Being Added"} />
 
           <div className="absolute left-4 top-4 rounded-full bg-red-700 px-3 py-1 text-xs font-black uppercase tracking-wide">
             {status}
@@ -68,34 +70,39 @@ export default function BookCard({
             eventType="book_detail_click"
             itemName={title}
             metadata={{ category, status }}
-            className="rounded-full border border-[#B82032] px-5 py-3 text-sm font-black text-yellow-400 hover:bg-[#B82032] hover:text-white"
+            className="rounded-full border border-[#B82032] px-5 py-3 text-sm font-black text-white hover:bg-[#B82032]"
           >
             View Details
           </TrackedLink>
 
-          {!isComingSoon && (
-            <>
-              <TrackedLink
-                href={amazonUrl || "#"}
-                external
-                eventType="amazon_click"
-                itemName={title}
-                metadata={{ category, status }}
-                className="rounded-full bg-red-700 px-5 py-3 text-sm font-black hover:bg-red-600"
-              >
-                Buy on Amazon
-              </TrackedLink>
-              <TrackedLink
-                href={barnesUrl || "#"}
-                external
-                eventType="barnes_noble_click"
-                itemName={title}
-                metadata={{ category, status }}
-                className="rounded-full border border-white/20 px-5 py-3 text-sm font-black hover:border-[#B82032] hover:text-white"
-              >
-                Barnes & Noble
-              </TrackedLink>
-            </>
+          {!isComingSoon && hasAmazonLink && (
+            <TrackedLink
+              href={amazonUrl as string}
+              external
+              eventType="amazon_click"
+              itemName={title}
+              metadata={{ category, status }}
+              className="rounded-full bg-[#B82032] px-5 py-3 text-sm font-black hover:bg-[#991b2b]"
+            >
+              Buy on Amazon
+            </TrackedLink>
+          )}
+          {!isComingSoon && hasBarnesLink && (
+            <TrackedLink
+              href={barnesUrl as string}
+              external
+              eventType="barnes_noble_click"
+              itemName={title}
+              metadata={{ category, status }}
+              className="rounded-full border border-white/20 px-5 py-3 text-sm font-black hover:border-[#B82032] hover:text-white"
+            >
+              Barnes & Noble
+            </TrackedLink>
+          )}
+          {!isComingSoon && !hasAmazonLink && !hasBarnesLink && (
+            <p className="w-full text-xs text-white/55">
+              Retailer purchase links are being added.
+            </p>
           )}
         </div>
       </div>
