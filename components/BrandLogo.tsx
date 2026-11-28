@@ -10,7 +10,7 @@ type BrandLogoProps = {
 
 export default function BrandLogo({ variant = "mark", className = "" }: BrandLogoProps) {
   const [failed, setFailed] = useState(false);
-  const src = variant === "banner" ? "/images/apc-brand-banner.jpg" : "/images/apc-logo.png";
+  const src = variant === "banner" ? "/images/apc-brand-banner.jpg" : "/images/apc-logo.jpg";
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
@@ -18,9 +18,9 @@ export default function BrandLogo({ variant = "mark", className = "" }: BrandLog
         <Image
           src={src}
           alt="Official Armstrong Pack Company logo"
-          width={variant === "banner" ? 220 : 64}
-          height={variant === "banner" ? 130 : 64}
-          className={variant === "banner" ? "h-14 w-auto object-contain" : "h-12 w-12 rounded-full object-contain"}
+          width={variant === "banner" ? 220 : 120}
+          height={variant === "banner" ? 130 : 76}
+          className={variant === "banner" ? "h-14 w-auto object-contain" : "h-12 w-auto object-contain"}
           onError={() => setFailed(true)}
           unoptimized
         />
