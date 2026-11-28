@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VisitorTracker from "@/components/VisitorTracker";
+import APCAssistant from "@/components/APCAssistant";
 
 export const metadata: Metadata = {
   title: "Darrell Armstrong Official | Powered by Armstrong Pack Company",
@@ -22,6 +23,7 @@ export default function RootLayout({
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <APCAssistant />
       </body>
     </html>
   );
