@@ -40,7 +40,7 @@ OPENAI_API_KEY=your_server_side_api_key
 OPENAI_MODEL=gpt-5-mini
 ```
 
-Never prefix the API key with `NEXT_PUBLIC_`. Never commit the real key to GitHub. API usage may incur separate charges. Without a key, the assistant uses curated APC responses and continues to show the featured campaign.
+Never prefix the API key with `NEXT_PUBLIC_`. Never commit the real key to GitHub. API usage may incur separate charges. Without a key, the assistant uses curated APC responses and continues to show the featured campaign. The API route also includes a basic per-instance throttle of 12 requests per minute per detected IP; use a shared rate-limit service for stronger production protection at scale.
 
 ## Future advertising controls
 
