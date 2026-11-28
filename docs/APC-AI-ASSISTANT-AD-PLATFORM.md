@@ -25,6 +25,7 @@ The assistant sends the following event names to the existing `visitor_events` t
 
 - `apc_ai_open`
 - `apc_ai_message`
+- `apc_ad_impression`
 - `apc_ad_click`
 - `apc_ad_lead`
 
