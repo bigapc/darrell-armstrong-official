@@ -36,7 +36,7 @@ The chat UI works in guided preview mode without an API key. To enable generativ
 
 ```env
 OPENAI_API_KEY=your_server_side_api_key
-OPENAI_MODEL=gpt-6-luna
+OPENAI_MODEL=gpt-5-mini
 ```
 
 Never prefix the API key with `NEXT_PUBLIC_`. Never commit the real key to GitHub. API usage may incur separate charges. Without a key, the assistant uses curated APC responses and continues to show the featured campaign.
