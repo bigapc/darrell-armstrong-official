@@ -76,7 +76,7 @@ export default function APCAssistant() {
     void trackEvent({
       eventType: "apc_ai_message",
       itemName: "APC-AI Assistant",
-      metadata: { topic: text.slice(0, 100) },
+      metadata: { source: "visitor_chat" },
     });
 
     try {
