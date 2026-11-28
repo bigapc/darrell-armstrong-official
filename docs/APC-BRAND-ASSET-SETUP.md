@@ -6,10 +6,10 @@ Use only the original Armstrong Pack Company logo artwork supplied by the owner.
 
 Copy the original uploaded APC logo image to:
 
-- `public/images/apc-logo.png` — square white-background APC logo for compact header/footer placement.
-- `public/images/apc-brand-banner.jpg` — original red-background APC wordmark/banner for larger brand placements.
+- `public/images/apc-logo.jpg` — cropped, optimized copy of the owner-supplied official APC logo for compact header/footer placement.
+- `public/images/apc-brand-banner.jpg` — optional original red-background APC banner for larger brand placements; this can be added when needed.
 
-The header logo component uses `/images/apc-logo.png`. The banner is reserved for larger brand sections and future promotional layouts.
+The header logo component uses `/images/apc-logo.jpg`. The banner is reserved for larger brand sections and future promotional layouts.
 
 ## Palette
 
