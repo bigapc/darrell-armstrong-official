@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { trackEvent } from "@/lib/trackEvent";
 import { activeAssistantCampaign } from "@/lib/apcCampaigns";
@@ -45,6 +46,12 @@ export default function APCAssistant() {
       void trackEvent({
         eventType: "apc_ai_open",
         itemName: "APC-AI Assistant",
+      });
+      void trackEvent({
+        eventType: "apc_ad_impression",
+        itemName: "APCDaily Pay Card",
+        url: activeAssistantCampaign?.href || "/apcdaily-pay-card",
+        metadata: { campaign_id: activeAssistantCampaign?.id || "unknown" },
       });
     }
   }, [isOpen]);
@@ -119,6 +126,7 @@ export default function APCAssistant() {
 
     setSavingLead(true);
     const { error } = await supabase.from("newsletter_signups").insert({
+      name: "APCDaily Pay Card Interest",
       email,
       interest: "APCDaily Pay Card",
     });
