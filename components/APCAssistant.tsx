@@ -171,9 +171,9 @@ export default function APCAssistant() {
           <header className="flex items-center justify-between border-b border-white/10 bg-[#B82032] px-4 py-3">
             <div className="flex items-center gap-3">
               <img
-                src="/images/apc-logo.png"
+                src="/images/apc-logo.jpg"
                 alt="Official Armstrong Pack Company logo"
-                className="h-10 w-10 rounded-full object-contain"
+                className="h-10 w-auto object-contain"
                 onError={(event) => { event.currentTarget.style.display = "none"; }}
               />
               <div>
@@ -337,10 +337,10 @@ export default function APCAssistant() {
         className="flex items-center gap-3 rounded-full border-2 border-white/80 bg-[#B82032] px-5 py-3 text-sm font-black text-white shadow-[0_10px_35px_rgba(184,32,50,0.4)] transition hover:-translate-y-0.5 hover:bg-[#991b2b]"
       >
         <img
-          src="/images/apc-logo.png"
+          src="/images/apc-logo.jpg"
           alt=""
           aria-hidden="true"
-          className="h-8 w-8 rounded-full bg-white object-contain"
+          className="h-8 w-auto bg-white object-contain"
           onError={(event) => { event.currentTarget.style.display = "none"; }}
         />
         {isOpen ? "Close Assistant" : "APC-AI Assistant"}
