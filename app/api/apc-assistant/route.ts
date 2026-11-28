@@ -17,6 +17,35 @@ Your job:
 - If you do not know something, say so and invite the visitor to contact APC.
 `;
 
+const requestBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const address =
+    forwarded?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown";
+  const now = Date.now();
+  const current = requestBuckets.get(address);
+
+  if (!current || current.resetAt <= now) {
+    requestBuckets.set(address, { count: 1, resetAt: now + 60_000 });
+    return false;
+  }
+
+  if (current.count >= 12) return true;
+  current.count += 1;
+  requestBuckets.set(address, current);
+
+  if (requestBuckets.size > 1000) {
+    for (const [key, bucket] of requestBuckets) {
+      if (bucket.resetAt <= now) requestBuckets.delete(key);
+    }
+  }
+
+  return false;
+}
+
 function fallbackReply(message: string) {
   const text = message.toLowerCase();
 
@@ -56,6 +85,13 @@ function fallbackReply(message: string) {
 }
 
 export async function POST(request: Request) {
+  if (isRateLimited(request)) {
+    return Response.json(
+      { error: "You've reached the short-term chat limit. Please wait a minute and try again." },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = await request.json();
     const incoming = Array.isArray(body?.messages) ? body.messages : [];
