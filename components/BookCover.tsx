@@ -45,9 +45,19 @@ export default function BookCover({
               {label}
             </p>
           </div>
-          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75">
-            Powered by Armstrong Pack Company
-          </p>
+          <div className="flex flex-col items-center">
+            <Image
+              src="/images/apc-logo.jpg"
+              alt="Official Armstrong Pack Company logo"
+              width={120}
+              height={76}
+              className="mb-2 h-10 w-auto object-contain"
+              unoptimized
+            />
+            <p className="text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75">
+              Powered by Armstrong Pack Company
+            </p>
+          </div>
         </div>
       )}
     </div>
