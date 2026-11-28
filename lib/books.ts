@@ -100,6 +100,57 @@ export const books = [
     trailerUrl: "/trailers",
     featuredQuote: "Big Dick Energy.",
   },
+  {
+    slug: "the-phone",
+    title: "The Phone",
+    status: "Coming Soon",
+    category: "Crime / Urban Thriller",
+    audience: "Adult crime-fiction and suspense readers",
+    description:
+      "One lost phone. One powerful Minnesota drug cartel. A discovery that could put the wrong person in the middle of a dangerous underworld.",
+    longDescription:
+      "Set in Minnesota, the Land of 10,000 Lakes, The Phone follows the dangerous chain of events sparked when a man connected to the state's largest drug cartel loses his phone. What is stored on that phone—and who finds it—could change everything.",
+    coverImage: "/images/books/the-phone.png",
+    amazonUrl: "#",
+    barnesUrl: "#",
+    trailerUrl: "/trailers",
+    featuredQuote:
+      "The most dangerous thing he ever lost was the one thing everyone wanted to find.",
+  },
+  {
+    slug: "a-call-for-grace",
+    title: "A Call For Grace",
+    status: "Coming Soon",
+    category: "Inspirational / Faith / Spiritual Drama",
+    audience: "Readers navigating grief, hardship, faith, hope, and perseverance",
+    description:
+      "A moving story about people who endure trials they cannot explain—and discover grace carried them through.",
+    longDescription:
+      "A Call For Grace explores the unseen spiritual story behind human perseverance. In a heavenly setting, God sits at the center as departed loved ones are invited to sit beside Him and plead for grace on behalf of the family members they left on Earth. As those living face heartbreak, uncertainty, and seemingly impossible trials, the story imagines the love, intercession, and grace surrounding them. Its central question is heartfelt: when people look back and wonder how they made it through, was grace carrying them all along?",
+    coverImage: "/images/books/a-call-for-grace.png",
+    amazonUrl: "#",
+    barnesUrl: "#",
+    trailerUrl: "/trailers",
+    featuredQuote:
+      "Through every trial. Beyond every tear. Grace was always there.",
+  },
+  {
+    slug: "mark-and-marcus",
+    title: "Mark and Marcus",
+    status: "Coming Soon",
+    category: "Crime / Automotive Drama",
+    audience: "Adult readers who enjoy family drama, racing, crime, and suspense",
+    description:
+      "Identical twins. One racing legacy. Two very different reputations—and a truth nobody saw coming.",
+    longDescription:
+      "Mark and Marcus—better known by their nicknames Knight and Day—grew up with a shared passion for cars, taught by their father, a celebrated race-car driver. At fourteen, Mark Knight is thrown out of the family home after stealing a neighbor's car. While Marcus Day is widely regarded as the good twin, appearances conceal a reversal: Mark may be the genuinely good brother, while Marcus's polished reputation hides a darker truth. Their father's racing legacy, their childhood bond, and the secrets behind their reputations drive this dramatic story.",
+    coverImage: "/images/books/mark-and-marcus.png",
+    amazonUrl: "#",
+    barnesUrl: "#",
+    trailerUrl: "/trailers",
+    featuredQuote:
+      "Two brothers. One bloodline. The truth isn't always what it seems.",
+  },
 ];
 
 export function getBookBySlug(slug: string) {
