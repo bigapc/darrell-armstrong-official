@@ -1,4 +1,4 @@
-import Image from "next/image";
+import BookCover from "@/components/BookCover";
 import TrackedLink from "@/components/TrackedLink";
 
 type BookCardProps = {
@@ -36,25 +36,14 @@ export default function BookCard({
         className="block"
       >
         <div className="relative h-[430px] w-full bg-zinc-950">
-          {coverImage ? (
-            <Image
-              src={coverImage}
-              alt={`${title} book cover`}
-              fill
-              className="object-cover transition duration-500 hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center p-6 text-center">
-              <h3 className="text-3xl font-black uppercase">{title}</h3>
-            </div>
-          )}
+          <BookCover title={title} coverImage={coverImage} />
 
           <div className="absolute left-4 top-4 rounded-full bg-red-700 px-3 py-1 text-xs font-black uppercase tracking-wide">
             {status}
           </div>
 
           {isExplicit && (
-            <div className="absolute right-4 top-4 rounded-full bg-yellow-400 px-3 py-1 text-xs font-black text-black">
+            <div className="absolute right-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-black text-[#182044]">
               18+
             </div>
           )}
@@ -62,12 +51,12 @@ export default function BookCard({
       </TrackedLink>
 
       <div className="p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-yellow-400">
+        <p className="text-xs font-semibold uppercase tracking-wide text-white">
           {category}
         </p>
         <h3 className="mt-3 text-2xl font-black">{title}</h3>
         {isExplicit && (
-          <div className="mt-3 rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-sm text-yellow-200">
+          <div className="mt-3 rounded-xl border border-[#B82032]/40 bg-[#B82032]/10 p-3 text-sm text-white/85">
             Explicit Content Notice: This title contains mature language and adult
             humor. Viewer discretion is advised.
           </div>
@@ -79,7 +68,7 @@ export default function BookCard({
             eventType="book_detail_click"
             itemName={title}
             metadata={{ category, status }}
-            className="rounded-full border border-yellow-400 px-5 py-3 text-sm font-black text-yellow-400 hover:bg-yellow-400 hover:text-black"
+            className="rounded-full border border-[#B82032] px-5 py-3 text-sm font-black text-yellow-400 hover:bg-[#B82032] hover:text-white"
           >
             View Details
           </TrackedLink>
@@ -102,7 +91,7 @@ export default function BookCard({
                 eventType="barnes_noble_click"
                 itemName={title}
                 metadata={{ category, status }}
-                className="rounded-full border border-white/20 px-5 py-3 text-sm font-black hover:border-yellow-400 hover:text-yellow-400"
+                className="rounded-full border border-white/20 px-5 py-3 text-sm font-black hover:border-[#B82032] hover:text-white"
               >
                 Barnes & Noble
               </TrackedLink>
