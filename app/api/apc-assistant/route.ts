@@ -102,7 +102,7 @@ export async function POST(request: Request) {
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-6-luna",
+        model: process.env.OPENAI_MODEL || "gpt-5-mini",
         instructions: APC_ASSISTANT_INSTRUCTIONS,
         input: messages.map((item) => ({
           role: item.role,
