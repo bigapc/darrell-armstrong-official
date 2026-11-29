@@ -119,7 +119,22 @@ export async function GET(request: Request) {
     const rows = data || [];
     const campaigns = owner
       ? rows
-      : rows.filter((row) => row.status === "active" && campaignIsInWindow(row, Date.now()));
+      : rows
+          .filter((row) => row.status === "active" && campaignIsInWindow(row, Date.now()))
+          .map((row) => ({
+            id: row.id,
+            name: row.name,
+            placement: row.placement,
+            status: row.status,
+            headline: row.headline,
+            label: row.label,
+            description: row.description,
+            ctaLabel: row.cta_label,
+            href: row.href,
+            disclosure: row.disclosure,
+            startsAt: row.starts_at,
+            endsAt: row.ends_at,
+          }));
 
     return Response.json(
       { campaigns },
