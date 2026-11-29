@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import LeadManager from "@/components/LeadManager";
+import CampaignManager from "@/components/CampaignManager";
 
 type StatCard = {
   label: string;
@@ -407,6 +408,8 @@ export default function OwnerDashboard() {
           </div>
         ))}
       </div>
+
+      <CampaignManager />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <div className="rounded-3xl border border-red-900/40 bg-zinc-950 p-6">
