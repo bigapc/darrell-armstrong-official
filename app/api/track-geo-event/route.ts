@@ -9,6 +9,11 @@ function limited(key: string) {
   const current = requestBuckets.get(key);
   if (!current || current.resetAt <= now) {
     requestBuckets.set(key, { count: 1, resetAt: now + 60_000 });
+    if (requestBuckets.size > 1000) {
+      for (const [bucketKey, bucket] of requestBuckets) {
+        if (bucket.resetAt <= now) requestBuckets.delete(bucketKey);
+      }
+    }
     return false;
   }
   if (current.count >= 45) return true;
