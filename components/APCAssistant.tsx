@@ -73,7 +73,7 @@ export default function APCAssistant() {
       });
       void trackEvent({
         eventType: "apc_ad_impression",
-        itemName: "APCDaily Pay Card",
+        itemName: featuredCampaign?.name || "APCDaily Pay Card",
         url: featuredCampaign?.href || "/apcdaily-pay-card",
         metadata: { campaign_id: featuredCampaign?.id || "unknown" },
       });
@@ -180,7 +180,7 @@ export default function APCAssistant() {
   function trackCampaignClick() {
     void trackEvent({
       eventType: "apc_ad_click",
-      itemName: "APCDaily Pay Card",
+      itemName: featuredCampaign?.name || "APCDaily Pay Card",
       url: featuredCampaign?.href || "/apcdaily-pay-card",
       metadata: { campaign_id: featuredCampaign?.id || "unknown" },
     });
@@ -245,6 +245,7 @@ export default function APCAssistant() {
                 </p>
               </div>
             )}
+            {featuredCampaign?.name === "APCDaily Pay Card" && (
             <form onSubmit={handleLeadSubmit} className="mt-3 rounded-2xl border border-white/10 bg-black/35 p-3">
               <label htmlFor="apc-paycard-email" className="block text-xs font-bold text-white">
                 Get APCDaily Pay Card announcements
@@ -294,6 +295,7 @@ export default function APCAssistant() {
                 </p>
               )}
             </form>
+            )}
           </div>
 
           <div className="flex-1 space-y-3 overflow-y-auto px-3 py-4">
