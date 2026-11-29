@@ -231,7 +231,7 @@ export default function CampaignManager() {
   }
 
   return (
-    <section className="mt-10 rounded-3xl border border-[#B82032]/50 bg-[#10131d] p-6 md:p-8">
+    <section id="apc-advertising-manager" className="mt-10 rounded-3xl border border-[#B82032]/50 bg-[#10131d] p-6 md:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.3em] text-[#e65b6a]">
