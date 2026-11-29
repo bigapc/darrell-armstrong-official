@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { trackEvent } from "@/lib/trackEvent";
-import { activeAssistantCampaign } from "@/lib/apcCampaigns";
+import { featuredCampaign } from "@/lib/apcCampaigns";
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -29,6 +29,7 @@ const quickPrompts = [
 
 export default function APCAssistant() {
   const [isOpen, setIsOpen] = useState(false);
+  const [featuredCampaign, setFeaturedCampaign] = useState(activeAssistantCampaign);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { role: "assistant", content: starterMessage },
   ]);
@@ -43,6 +44,28 @@ export default function APCAssistant() {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let cancelled = false;
+
+    fetch("/api/apc-campaigns", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        return response.json();
+      })
+      .then((data) => {
+        if (!cancelled && Array.isArray(data?.campaigns)) {
+          setFeaturedCampaign(data.campaigns[0]);
+        }
+      })
+      .catch(() => {
+        // Keep the bundled APCDaily Pay Card campaign as a safe preview fallback.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     if (isOpen) {
       void trackEvent({
         eventType: "apc_ai_open",
@@ -51,8 +74,8 @@ export default function APCAssistant() {
       void trackEvent({
         eventType: "apc_ad_impression",
         itemName: "APCDaily Pay Card",
-        url: activeAssistantCampaign?.href || "/apcdaily-pay-card",
-        metadata: { campaign_id: activeAssistantCampaign?.id || "unknown" },
+        url: featuredCampaign?.href || "/apcdaily-pay-card",
+        metadata: { campaign_id: featuredCampaign?.id || "unknown" },
       });
     }
   }, [isOpen]);
@@ -143,7 +166,7 @@ export default function APCAssistant() {
         eventType: "apc_ad_lead",
         itemName: "APCDaily Pay Card",
         url: "/apcdaily-pay-card",
-        metadata: { campaign_id: activeAssistantCampaign?.id || "unknown" },
+        metadata: { campaign_id: featuredCampaign?.id || "unknown" },
       });
       setLeadStatus("You're on the APCDaily Pay Card interest list. Watch for official updates.");
       setLeadName("");
@@ -158,8 +181,8 @@ export default function APCAssistant() {
     void trackEvent({
       eventType: "apc_ad_click",
       itemName: "APCDaily Pay Card",
-      url: activeAssistantCampaign?.href || "/apcdaily-pay-card",
-      metadata: { campaign_id: activeAssistantCampaign?.id || "unknown" },
+      url: featuredCampaign?.href || "/apcdaily-pay-card",
+      metadata: { campaign_id: featuredCampaign?.id || "unknown" },
     });
   }
 
@@ -194,31 +217,31 @@ export default function APCAssistant() {
           </header>
 
           <div className="border-b border-[#B82032]/30 bg-[#141827] p-3">
-            {activeAssistantCampaign && (
+            {featuredCampaign && (
               <div className="rounded-2xl border border-white/15 bg-gradient-to-br from-[#B82032] to-[#7e1525] p-3 text-white">
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-full border border-white/50 px-2 py-1 text-[9px] font-black uppercase tracking-wider">
                     Featured APC promotion
                   </span>
                   <span className="text-[10px] font-bold uppercase tracking-wider">
-                    {activeAssistantCampaign.label}
+                    {featuredCampaign.label}
                   </span>
                 </div>
                 <h3 className="mt-2 text-lg font-black">
-                  {activeAssistantCampaign.headline}
+                  {featuredCampaign.headline}
                 </h3>
                 <p className="mt-1 text-xs leading-5 text-white/90">
-                  {activeAssistantCampaign.description}
+                  {featuredCampaign.description}
                 </p>
                 <Link
-                  href={activeAssistantCampaign.href}
+                  href={featuredCampaign.href}
                   onClick={trackCampaignClick}
                   className="mt-3 inline-flex rounded-full bg-white px-4 py-2 text-xs font-black text-[#182044] hover:bg-white/90"
                 >
-                  {activeAssistantCampaign.ctaLabel}
+                  {featuredCampaign.ctaLabel}
                 </Link>
                 <p className="mt-2 text-[9px] leading-4 text-white/75">
-                  {activeAssistantCampaign.disclosure}
+                  {featuredCampaign.disclosure}
                 </p>
               </div>
             )}
