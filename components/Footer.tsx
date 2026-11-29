@@ -29,6 +29,7 @@ export default function Footer() {
             <Link href="/schools">Schools & Organizations</Link>
             <Link href="/speaking">Speaking / Events</Link>
             <Link href="/contact">Contact</Link>
+            <Link href="/privacy">Privacy Notice</Link>
           </div>
         </div>
         <div>
