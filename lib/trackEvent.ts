@@ -44,19 +44,35 @@ export async function trackEvent({
   if (typeof window === "undefined") return;
   if (!isSupabaseConfigured) return;
 
+  const payload = {
+    session_id: getSessionId(),
+    event_type: eventType,
+    page_path: window.location.pathname,
+    item_name: itemName || null,
+    url: url || null,
+    device_type: getDeviceType(),
+    browser: getBrowser(),
+    referrer: document.referrer || "direct",
+    metadata: metadata || {},
+  };
+
   try {
-    await supabase.from("visitor_events").insert({
-      session_id: getSessionId(),
-      event_type: eventType,
-      page_path: window.location.pathname,
-      item_name: itemName || null,
-      url: url || null,
-      device_type: getDeviceType(),
-      browser: getBrowser(),
-      referrer: document.referrer || "direct",
-      metadata: metadata || {},
-    });
+    const { error } = await supabase.from("visitor_events").insert(payload);
+    if (error) console.error("Visitor event tracking error:", error.message);
   } catch (error) {
-    console.error("Tracking error:", error);
+    console.error("Visitor event tracking error:", error);
+  }
+
+  // Approximate country/region/city is collected server-side from hosting headers.
+  // The location collector stores no visitor IP address and is private to the owner.
+  try {
+    await fetch("/api/track-geo-event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    });
+  } catch {
+    // Basic visitor tracking remains available if private location analytics are not configured.
   }
 }
