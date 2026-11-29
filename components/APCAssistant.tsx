@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { trackEvent } from "@/lib/trackEvent";
-import { featuredCampaign } from "@/lib/apcCampaigns";
+import { activeAssistantCampaign } from "@/lib/apcCampaigns";
 
 type ChatMessage = {
   role: "user" | "assistant";
