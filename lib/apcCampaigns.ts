@@ -9,6 +9,8 @@ export type APCCampaign = {
   ctaLabel: string;
   href: string;
   disclosure: string;
+  startsAt?: string | null;
+  endsAt?: string | null;
 };
 
 export const apcCampaigns: APCCampaign[] = [
