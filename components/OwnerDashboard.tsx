@@ -535,7 +535,7 @@ export default function OwnerDashboard() {
             </span>
           </div>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             <div>
               <h3 className="text-sm font-black uppercase tracking-wider text-zinc-400">Top countries · latest 1,000 events</h3>
               <div className="mt-3 grid gap-2">
@@ -557,6 +557,19 @@ export default function OwnerDashboard() {
                 ) : geoSummary.topRegions.map((item) => (
                   <div key={item.label} className="flex items-center justify-between rounded-xl bg-black p-3">
                     <span className="text-sm font-bold text-zinc-200">{item.label}</span>
+                    <span className="rounded-full bg-red-800 px-3 py-1 text-xs font-black">{item.count}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="text-sm font-black uppercase tracking-wider text-zinc-400">Devices · latest 1,000 events</h3>
+              <div className="mt-3 grid gap-2">
+                {geoSummary.topDevices.length === 0 ? (
+                  <p className="text-sm text-zinc-500">No device data yet.</p>
+                ) : geoSummary.topDevices.map((item) => (
+                  <div key={item.label} className="flex items-center justify-between rounded-xl bg-black p-3">
+                    <span className="text-sm font-bold capitalize text-zinc-200">{item.label}</span>
                     <span className="rounded-full bg-red-800 px-3 py-1 text-xs font-black">{item.count}</span>
                   </div>
                 ))}
