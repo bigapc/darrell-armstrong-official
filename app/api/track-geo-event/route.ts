@@ -13,6 +13,11 @@ function limited(key: string) {
   }
   if (current.count >= 45) return true;
   current.count += 1;
+  if (requestBuckets.size > 1000) {
+    for (const [key, bucket] of requestBuckets) {
+      if (bucket.resetAt <= now) requestBuckets.delete(key);
+    }
+  }
   return false;
 }
 
