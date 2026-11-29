@@ -41,15 +41,23 @@ export async function GET(request: Request) {
   if (!client) return Response.json({ error: "Owner access required." }, { status: 401 });
 
   try {
-    const { data, error } = await client
-      .from("visitor_geo_events")
-      .select("country,country_code,region,city,timezone,device_type,browser,event_type,item_name,page_path,created_at,location_source")
-      .order("created_at", { ascending: false })
-      .limit(1000);
+    const [eventsResult, locatedCountResult] = await Promise.all([
+      client
+        .from("visitor_geo_events")
+        .select("country,country_code,region,city,timezone,device_type,browser,event_type,item_name,page_path,created_at,location_source")
+        .order("created_at", { ascending: false })
+        .limit(1000),
+      client
+        .from("visitor_geo_events")
+        .select("id", { count: "exact", head: true })
+        .eq("event_type", "page_view")
+        .not("country", "is", null),
+    ]);
 
-    if (error) throw error;
+    if (eventsResult.error) throw eventsResult.error;
+    if (locatedCountResult.error) throw locatedCountResult.error;
 
-    const rows = data || [];
+    const rows = eventsResult.data || [];
     const pageViews = rows.filter((row) => row.event_type === "page_view");
     const regionRows = pageViews.map((row) => ({
       region: [row.region, row.country].filter(Boolean).join(", "),
@@ -70,7 +78,7 @@ export async function GET(request: Request) {
 
     return Response.json(
       {
-        totalLocatedVisits: pageViews.filter((row) => row.country || row.region || row.city).length,
+        totalLocatedVisits: locatedCountResult.count || 0,
         topCountries: rank(pageViews, "country"),
         topRegions: rank(regionRows, "region"),
         topDevices: rank(pageViews, "device_type"),
