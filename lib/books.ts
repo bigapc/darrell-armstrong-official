@@ -1,5 +1,22 @@
 export const books = [
   {
+    slug: "suppa-mc-vol-1",
+    title: "Suppa MC, Vol. 1",
+    status: "Published",
+    category: "Hip-Hop / Comedy / Action",
+    audience: "Adult readers and hip-hop culture fans",
+    description:
+      "Meet Suppa MC, the South Dallas rapper with the Golden Mic. Fame, loyalty, humor, action, and hip-hop collide in the first volume.",
+    longDescription:
+      "Suppa MC, Vol. 1 follows a larger-than-life rapper whose Golden Mic becomes his signature as he moves from rap battles and podcast studios toward the biggest stages. But fame, love, and loyalty bring challenges that test even the strongest MC. Blending humor, action, and hip-hop culture, this story follows a performer determined to turn his mic into a weapon and his name into a legacy.",
+    coverImage: "/images/books/suppa-mc-vol-1.jpg",
+    amazonUrl: "#",
+    barnesUrl: "#",
+    trailerUrl: "/trailers",
+    featuredQuote:
+      "Fast cars. Hard beats. Real hustle. This is more than music—it's a movement.",
+  },
+  {
     slug: "changing-perception",
     title: "Changing Perception",
     status: "Available Now",
