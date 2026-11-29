@@ -21,6 +21,11 @@ type Campaign = {
 
 type Draft = Omit<Campaign, "id" | "created_at">;
 
+type CampaignMetrics = {
+  impressions: number;
+  clicks: number;
+};
+
 const emptyDraft: Draft = {
   name: "",
   placement: "assistant_featured",
@@ -48,6 +53,7 @@ function toIso(value: string) {
 
 export default function CampaignManager() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
+  const [metrics, setMetrics] = useState<Record<string, CampaignMetrics>>({});
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -71,7 +77,33 @@ export default function CampaignManager() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Campaigns could not be loaded.");
-      setCampaigns(Array.isArray(data.campaigns) ? data.campaigns : []);
+      const loadedCampaigns: Campaign[] = Array.isArray(data.campaigns) ? data.campaigns : [];
+      setCampaigns(loadedCampaigns);
+
+      const metricEntries = await Promise.all(
+        loadedCampaigns.map(async (campaign) => {
+          const [impressions, clicks] = await Promise.all([
+            supabase
+              .from("visitor_events")
+              .select("id", { count: "exact", head: true })
+              .eq("event_type", "apc_ad_impression")
+              .eq("metadata->>campaign_id", campaign.id),
+            supabase
+              .from("visitor_events")
+              .select("id", { count: "exact", head: true })
+              .eq("event_type", "apc_ad_click")
+              .eq("metadata->>campaign_id", campaign.id),
+          ]);
+          return [
+            campaign.id,
+            {
+              impressions: impressions.count || 0,
+              clicks: clicks.count || 0,
+            },
+          ] as const;
+        })
+      );
+      setMetrics(Object.fromEntries(metricEntries));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Campaigns could not be loaded.");
     } finally {
@@ -248,6 +280,24 @@ export default function CampaignManager() {
                     </span>
                   </div>
                   <p className="mt-3 line-clamp-2 text-xs leading-5 text-zinc-400">{campaign.description}</p>
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    <div className="rounded-xl bg-[#11141e] p-2">
+                      <p className="text-[9px] uppercase tracking-wide text-zinc-500">Impressions</p>
+                      <p className="mt-1 text-lg font-black text-white">{metrics[campaign.id]?.impressions ?? "—"}</p>
+                    </div>
+                    <div className="rounded-xl bg-[#11141e] p-2">
+                      <p className="text-[9px] uppercase tracking-wide text-zinc-500">Clicks</p>
+                      <p className="mt-1 text-lg font-black text-white">{metrics[campaign.id]?.clicks ?? "—"}</p>
+                    </div>
+                    <div className="rounded-xl bg-[#11141e] p-2">
+                      <p className="text-[9px] uppercase tracking-wide text-zinc-500">Click rate</p>
+                      <p className="mt-1 text-lg font-black text-white">
+                        {metrics[campaign.id]?.impressions
+                          ? `${((metrics[campaign.id].clicks / metrics[campaign.id].impressions) * 100).toFixed(1)}%`
+                          : "—"}
+                      </p>
+                    </div>
+                  </div>
                   <p className="mt-2 break-all text-[11px] text-zinc-500">{campaign.href}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button type="button" onClick={() => startEdit(campaign)} className="rounded-full border border-white/20 px-4 py-2 text-xs font-bold text-white hover:border-[#B82032]">
