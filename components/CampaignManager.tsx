@@ -293,7 +293,7 @@ export default function CampaignManager() {
                       <p className="text-[9px] uppercase tracking-wide text-zinc-500">Click rate</p>
                       <p className="mt-1 text-lg font-black text-white">
                         {metrics[campaign.id]?.impressions
-                          ? `${((metrics[campaign.id].clicks / metrics[campaign.id].impressions) * 100).toFixed(1)}%`
+                          ? `${(((metrics[campaign.id]?.clicks || 0) / (metrics[campaign.id]?.impressions || 1)) * 100).toFixed(1)}%`
                           : "—"}
                       </p>
                     </div>
