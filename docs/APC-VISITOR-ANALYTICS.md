@@ -1,6 +1,6 @@
 # APC Worldwide Visitor Analytics
 
-The APC Owner Control Center at `/apc-control` includes a private visitor-location panel.
+The APC Owner Control Center at `/apc-control` includes a private visitor-location panel. The public-facing explanation is available at `/privacy` and linked in the website footer.
 
 ## What it displays
 - Exact total count of located page-view records.
