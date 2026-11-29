@@ -73,13 +73,16 @@ export async function POST(request: Request) {
     });
 
     const countryCode = headerText(request, "x-vercel-ip-country", 3);
+    const countryName = countryCode
+      ? new Intl.DisplayNames(["en"], { type: "region" }).of(countryCode) || countryCode
+      : null;
     const row = {
       session_id: sessionId,
       event_type: eventType,
       page_path: safeText(body?.page_path, 300),
       item_name: safeText(body?.item_name, 150),
       url: safeText(body?.url, 500),
-      country: countryCode,
+      country: countryName,
       country_code: countryCode,
       region: headerText(request, "x-vercel-ip-country-region", 80),
       city: headerText(request, "x-vercel-ip-city", 100),
