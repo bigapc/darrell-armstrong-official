@@ -4,6 +4,7 @@ The APC Advertising Manager is part of the private APC Owner Control Center at `
 
 ## First release
 - Create, edit, pause, activate, and delete featured APC-AI campaigns.
+- View campaign-level impression counts, click counts, and click-through rate from the existing visitor event records.
 - Set campaign headline, label, description, call-to-action, destination, disclosure, and optional start/end times.
 - Only one featured assistant campaign is active at a time. Activating one pauses the previous featured campaign.
 - The public APC-AI assistant reads active campaigns from `/api/apc-campaigns`.
