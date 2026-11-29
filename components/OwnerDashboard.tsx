@@ -537,7 +537,7 @@ export default function OwnerDashboard() {
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <div>
-              <h3 className="text-sm font-black uppercase tracking-wider text-zinc-400">Top countries</h3>
+              <h3 className="text-sm font-black uppercase tracking-wider text-zinc-400">Top countries · latest 1,000 events</h3>
               <div className="mt-3 grid gap-2">
                 {geoSummary.topCountries.length === 0 ? (
                   <p className="text-sm text-zinc-500">No country data yet.</p>
@@ -550,7 +550,7 @@ export default function OwnerDashboard() {
               </div>
             </div>
             <div>
-              <h3 className="text-sm font-black uppercase tracking-wider text-zinc-400">Top states / regions</h3>
+              <h3 className="text-sm font-black uppercase tracking-wider text-zinc-400">Top states / regions · latest 1,000 events</h3>
               <div className="mt-3 grid gap-2">
                 {geoSummary.topRegions.length === 0 ? (
                   <p className="text-sm text-zinc-500">No state/region data yet.</p>
