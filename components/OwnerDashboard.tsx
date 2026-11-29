@@ -449,12 +449,20 @@ export default function OwnerDashboard() {
             book traffic, sales-funnel engagement, and business leads.
           </p>
         </div>
-        <button
-          onClick={handleLogout}
-          className="rounded-full border border-red-700 px-6 py-3 font-black text-white hover:bg-red-700"
-        >
-          Logout
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="#apc-advertising-manager"
+            className="rounded-full bg-[#B82032] px-6 py-3 font-black text-white hover:bg-[#991b2b]"
+          >
+            Advertising Manager
+          </a>
+          <button
+            onClick={handleLogout}
+            className="rounded-full border border-red-700 px-6 py-3 font-black text-white hover:bg-red-700"
+          >
+            Logout
+          </button>
+        </div>
       </div>
 
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
